@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Users</h2>
+<table class="table table-bordered mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>UserID</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.UserID }}</td>
+      <td>{{ user.Username }}</td>
+      <td>{{ user.Email }}</td>
+      <td>{{ user.Role }}</td>
+      <td>
+        <!-- Edit Button -->
+        <a href="{{ url_for('users.edit_user', user_id=user.UserID) }}" class="btn btn-sm btn-primary">Edit</a>
+
+        <!-- Delete Button -->
+        <a href="{{ url_for('users.delete_user', user_id=user.UserID) }}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

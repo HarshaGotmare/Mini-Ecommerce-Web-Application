@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Product List{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1 class="mb-4">Product List</h1>
+
+  
+
+    {% if role == "Seller" %}
+    <div class="mb-3">
+        <a href="{{ url_for('products.add') }}" class="btn btn-success">Add Product</a>
+    </div>
+    {% endif %}
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                {% if role in ["Admin", "Seller"] %}
+                <th>Actions</th>
+                {% elif role == "Customer" %}
+                <th>Order</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product['Name'] }}</td>
+                <td>₹{{ product['Price'] }}</td>
+                <td>{{ product['Stock'] }}</td>
+
+                {% if role == "Admin" %}
+                <td>
+                    <a href="{{ url_for('products.edit', product_id=product['ProductID']) }}" class="btn btn-sm btn-warning me-1">Edit</a>
+                    <a href="{{ url_for('products.delete', product_id=product['ProductID']) }}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+                {% elif role == "Seller" and product['SellerID'] == session['user']['id'] %}
+                <td>
+                    <a href="{{ url_for('products.edit', product_id=product['ProductID']) }}" class="btn btn-sm btn-warning me-1">Edit</a>
+                    <a href="{{ url_for('products.delete', product_id=product['ProductID']) }}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+                {% elif role == "Customer" %}
+                <td>
+                    {% if product['Stock'] > 0 %}
+                    <!-- <a href="{{ url_for('products.buy', product_id=product['ProductID']) }}" class="btn btn-sm btn-primary">Buy</a> -->
+                     <a href="{{ url_for('products.buy', product_id=product['ProductID']) }}" class="btn btn-sm btn-primary">
+    <i class="bi bi-cart3"></i> Buy
+</a>
+
+                    {% else %}
+                    <span class="text-danger">Out of stock</span>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

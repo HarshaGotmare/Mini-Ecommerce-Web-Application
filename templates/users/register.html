@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>User Registration</h1>
+<form method="POST" action="{{ url_for('users.registration') }}">
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="text" class="form-control" id="password" name="password" placeholder="Choose a password" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="role" class="form-label">Role</label>
+    <select class="form-select" id="role" name="role" required>
+      <option value="Customer" selected>Customer</option>
+      <option value="Seller">Seller</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Register</button>
+  <a href="{{ url_for('users.login') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

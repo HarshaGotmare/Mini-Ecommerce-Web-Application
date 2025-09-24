@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3>Buy Product: {{ product.Name }}</h3>
+    <p>Price per unit: <span id="unitPrice">₹{{ product.Price | float }}</span></p>
+    <p>Total Price: <span id="totalPrice">₹{{ product.Price | float }}</span></p>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="{{ product.Stock }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Confirm Purchase</button>
+        <a href="{{ url_for('products.details') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<script>
+    const pricePerUnit = "{{ product.Price }}";
+    const quantityInput = document.getElementById('quantity');
+    const totalPriceSpan = document.getElementById('totalPrice');
+    const unitPriceSpan = document.getElementById('unitPrice');
+
+    function formatPriceINR(amount) {
+        return amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Set formatted unit price on load
+    unitPriceSpan.textContent = '₹' + formatPriceINR(pricePerUnit);
+
+    quantityInput.addEventListener('input', () => {
+        const qty = parseInt(quantityInput.value) || 1;
+        const total = pricePerUnit * qty;
+        totalPriceSpan.textContent = '₹' + formatPriceINR(total);
+    });
+</script>
+{% endblock %}

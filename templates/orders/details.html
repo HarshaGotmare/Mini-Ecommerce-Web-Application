@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Orders</h2>
+
+    {% if role == "Customer" %}
+        <div class="alert alert-info">Welcome Customer! You can see your orders here.</div>
+    {% elif role == "Seller" %}
+        <div class="alert alert-success">Welcome Seller! You can see orders for your products.</div>
+    {% elif role == "Admin" %}
+        <div class="alert alert-primary">Welcome Admin! You can see all orders.</div>
+    {% endif %}
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Date</th>
+                {% if role in ["Seller", "Admin"] %}
+                    <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% if orders %}
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order["OrderID"] }}</td>
+                    <td>{{ order["ProductName"] or "N/A" }}</td>
+                    <td>{{ order["Quantity"] }}</td>
+                    <td>{{ order["OrderDate"] }}</td>
+                    {% if role in ["Seller", "Admin"] %}
+                    <td class="text-center">
+                        <!-- Edit -->
+                        <a href="{{ url_for('orders.edit_order', order_id=order['OrderID']) }}" 
+                           class="btn btn-sm btn-warning me-2" title="Edit">
+                            <i class="bi bi-pencil-square">Edit</i>
+                        </a>
+                        <!-- Delete -->
+                        <a href="{{ url_for('orders.delete_order', order_id=order['OrderID']) }}" 
+                           class="btn btn-sm btn-danger" title="Delete"
+                           onclick="return confirm('Are you sure you want to delete this order?');">
+                            <i class="bi bi-trash-fill">Delete</i>
+                        </a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="{{ 5 if role in ['Seller', 'Admin'] else 4 }}" class="text-center">
+                        No orders found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

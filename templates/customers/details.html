@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ProductID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>SellerID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+    <tr>
+      <td>{{ product.ProductID }}</td>
+      <td>{{ product.Name }}</td>
+      <td>{{ product.Price }}</td>
+      <td>{{ product.Stock }}</td>
+      <td>{{ product.SellerID }}</td>
+      <td>
+        <a href="{{ url_for('products.edit', id=product.ProductID) }}" class="btn btn-sm btn-warning" title="Edit">
+          <i class="fa fa-pen"></i>
+        </a>
+        <a href="{{ url_for('products.delete', id=product.ProductID) }}" class="btn btn-sm btn-danger" title="Delete" onclick="return confirm('Are you sure to delete this product?');">
+          <i class="fa fa-trash"></i>
+        </a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6" class="text-center">No products found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
